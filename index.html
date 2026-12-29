@@ -251,7 +251,7 @@ function next(x=OX+SZ*q/2,y=OY+SZ*q*.55){
   if(still){X.set(TX);Y.set(TY);paint()}else puff(x,y,SZ*q*.9,18*q);
 }
 let tour=0;
-const play=()=>{clearInterval(tour);if(!still)tour=setInterval(()=>{if(!document.hidden)next()},2700)};play(); // skena ndërrohet çdo 2.7 sekonda
+const play=()=>{clearInterval(tour);if(!still)tour=setInterval(()=>{if(!document.hidden)next()},6000)};play(); // skena ndërrohet çdo 6 sekonda
 let lx=0,ly=0;
 hero.addEventListener('pointermove',ev=>{
   if(still||!N)return;const r=hero.getBoundingClientRect(),x=(ev.clientX-r.left)*q,y=(ev.clientY-r.top)*q,mx=x-lx,my=y-ly;lx=x;ly=y;
