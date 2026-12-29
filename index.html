@@ -7,6 +7,9 @@
 <meta name="description" content="Fire &amp; Powder: dekor eventesh. Faqja e re vjen së shpejti.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e01245">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -218,7 +221,7 @@ function spark(i){FE[i]=Math.random()*emit.length|0;FL[i]=0;FS[i]=.012+Math.rand
 function size(){
   const r=hero.getBoundingClientRect(),s=stage.getBoundingClientRect();if(!r.width||s.height<40)return;
   q=Math.min(devicePixelRatio||1,1.6,Math.sqrt(1.9e6/(r.width*r.height)));g=Math.max(2,Math.round(1.7*q));
-  CW=cv.width=Math.round(r.width*q);CH=cv.height=Math.round(r.height*q);SZ=Math.min(s.width,s.height,820);
+  CW=cv.width=Math.round(r.width*q);CH=cv.height=Math.round(r.height*q);SZ=Math.min(s.width,s.height,820)*.82; // .82 = madhësia e figurave
   OX=(s.left-r.left+(s.width-SZ)/2)*q;OY=(s.top-r.top+(s.height-SZ)/2)*q;
   img=cx.createImageData(CW,CH);px=new Uint32Array(img.data.buffer);N=Math.min(60000,Math.round((SZ*q/g)**2*.55));
   [X,Y,VX,VY,TX,TY,K,L]=Array.from({length:8},()=>new Float32Array(N));C=new Uint32Array(N);
